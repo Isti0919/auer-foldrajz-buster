@@ -1,21 +1,3 @@
-const achievements = [
-  {
-    name: "Welcome to the Hamster Wheel",
-    points: 10
-},
-  {
-    name: "Getting the hang of things 'round here?",
-    points: 100
-},
-  {
-    name: "You're not giving up that easily, are you?",
-    points: 500
-},
-  {
-    name: "Stop no-lifing.",
-    points: 1500
-}
-];
 const question = document.getElementById("question");
 const miniwrapper = document.querySelector(".mini-wrapper");
 const buttons = miniwrapper.querySelectorAll("button");
@@ -41,6 +23,7 @@ let points = Number(localStorage.getItem("YourScore") || 0);
 let correct = Number(localStorage.getItem("correctSoFar")) || 0;
 let incorrect = Number(localStorage.getItem("incorrectSoFar")) || 0;
 let countries = [];
+let achievements = [];
 
 function check() {
   fetch("countries.json")
@@ -52,8 +35,15 @@ function check() {
   .then((loadedCountries) => {
     console.log(loadedCountries);
     console.log(clength);
-    start();
+    loadAchievements();
   })
+};
+
+function loadAchievements() {
+  fetch("achievements.json")
+    .then((response) => { return response.json() })
+    .then((returned) => { achievements = returned})
+    .then((data) => { start() });
 };
 
 
