@@ -2,7 +2,7 @@
     box-sizing: border-box;
 }
 :root{
-    --main-accent: rgba(237, 242, 133, 0.6);
+    --main-accent: rgba(87, 181, 201, 0.6);
 }
 .correct{
     background-color: green;
@@ -27,7 +27,7 @@ form{
 }
 body{
     position: relative;
-    background-color: rgba(255, 200, 180, 0.8);
+    background-color: rgba(87, 135, 210, 0.8);
 }
 main{
     display: flex;
@@ -42,12 +42,20 @@ main{
     padding: 5px;
     border: rgba(0, 0, 0, 0.65) 5px solid;
     border-radius: 20px;
+    position: relative;
+    container-type: inline-size;
+}
+.agame::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
 
     background-image: url("lines.png");
+    filter: grayscale(1);
 
     background-size: cover;
     background-repeat: no-repeat;
-    container-type: inline-size;
 }
 #secondgame{
     display: none;
@@ -84,9 +92,23 @@ header{
 button{
     background: var(--main-accent);
     backdrop-filter: blur(2px);
-    border: 5px solid black;
-    border-radius: 10rem;
+    border: 3px solid black;
     position: relative;
+}
+
+.mini-wrapper > button{
+    border: none;
+}
+
+button::before{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-top: 1.5ch solid white;
+    border-right: 1.5ch solid transparent;
 }
 
 #contain{

@@ -14,6 +14,7 @@ const achievementTab = document.getElementById("achievement-container");
 const invidAchievements = achievementTab.querySelectorAll("li");
 const achievementies = Array.from(invidAchievements);
 const plusanione = document.getElementById("plusone");
+const nickchange = document.getElementById("nickchange");
 let clength = 0;
 let blength = buttons.length;
 let accOpen = false;
@@ -45,7 +46,6 @@ function loadAchievements() {
     .then((returned) => { achievements = returned})
     .then((data) => { start() });
 };
-
 
 
 
@@ -192,6 +192,10 @@ function incorrectAnswer() {
     plusanione.style.animation = "effect 2s 1 normal forwards";
   }, 10)
 }
+
+nickchange.addEventListener("click", () => {
+  coverBG.style.display = "flex";
+});
 
 check();
 pointsUpdate();
