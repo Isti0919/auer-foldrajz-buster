@@ -1,0 +1,26 @@
+
+  operation = getRandomPair(clength);
+  flag.src = `https://flagcdn.com/w80/${countries[operation].code}.png`;
+  corrAnswer = countries[operation].name;
+  buttonsTwo[getRandomPair(blength)].textContent = (countries[operation].name);
+  returnedCountries = filter(countries, countries[operation]);
+  buttonsTwo.forEach(writingCapitals);
+  buttonsTwo.forEach((button) => {
+    button.addEventListener("click", () => {
+      if (button.textContent.trim === corrAnswer) {
+        buttons.forEach(button => {
+          button.disabled = true;
+        })
+        points += 10;
+        correct += 1;
+        localStorage.setItem("correctSoFar", correct);
+        feedback.style.color = "green";
+        feedback.textContent = "Correct!";
+        button.classList.add("correct");
+        feedback.style.display = "block";
+        pointsUpdate();
+        correctAnswer();
+        continueB.style.display = "block";
+      }else{ };
+    });
+  });

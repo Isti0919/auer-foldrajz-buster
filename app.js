@@ -1,6 +1,8 @@
 const question = document.getElementById("question");
-const miniwrapper = document.querySelector(".mini-wrapper");
+const miniwrapper = document.querySelector("#mini-wrapper");
 const buttons = miniwrapper.querySelectorAll("button");
+const countryWrapper = document.querySelector("#country-wrapper");
+const buttonsTwo = countryWrapper.querySelectorAll(".answer");
 const account = document.getElementById("account");
 const accountTab = document.getElementById("account-tab");
 const continueB = document.getElementById("next");
@@ -15,6 +17,8 @@ const invidAchievements = achievementTab.querySelectorAll("li");
 const achievementies = Array.from(invidAchievements);
 const plusanione = document.getElementById("plusone");
 const nickchange = document.getElementById("nickchange");
+const flag = document.querySelector("#flag");
+let flagsAnswer = undefined;
 let clength = 0;
 let blength = buttons.length;
 let accOpen = false;
@@ -25,6 +29,8 @@ let correct = Number(localStorage.getItem("correctSoFar")) || 0;
 let incorrect = Number(localStorage.getItem("incorrectSoFar")) || 0;
 let countries = [];
 let achievements = [];
+let capitalListenersAdded = false;
+let flagListenersAdded = false;
 
 function check() {
   fetch("countries.json")
@@ -43,8 +49,8 @@ function check() {
 function loadAchievements() {
   fetch("achievements.json")
     .then((response) => { return response.json() })
-    .then((returned) => { achievements = returned})
-    .then((data) => { start() });
+    .then((returned) => { achievements = returned })
+    .then((data) => { start() })
 };
 
 
@@ -83,6 +89,11 @@ function start() {
     button.disabled = false;
     button.classList.remove("correct", "incorrect");
   })
+  buttonsTwo.forEach(button => {
+    button.textContent = "";
+    button.disabled = false;
+    button.classList.remove("correct", "incorrect");
+  })
   achievementies.forEach((field, index) => {
     field.textContent = achievements[index].name;
   });
@@ -95,6 +106,11 @@ function start() {
   buttons[getRandomPair(blength)].textContent = (countries[operation].name);
   returnedCountries = filter(countries, countries[operation]);
   buttons.forEach(writingCapitals);
+  if (!capitalListenersAdded) {
+    buttonsCorrchecker(buttons);
+    capitalListenersAdded = true;
+  }
+  buttonsTwoUpdate()
   achievementCheck()
   greetUpdate()
 };
@@ -117,36 +133,58 @@ continueB.addEventListener("click", () => {
   start();
 });
 
-buttons.forEach(button => {
-  button.addEventListener("click", () => {
-    if (button.textContent.trim() === corrAnswer) {
-      buttons.forEach(button => {
+
+function buttonsCorrchecker(addedButtons) {
+  addedButtons.forEach(button => {
+    button.addEventListener("click", () => {
+      let Aanswer;
+      if (addedButtons === buttons) {
+        Aanswer = corrAnswer;
+      } else {
+        Aanswer = flagsAnswer;
+      };
+      if (button.textContent.trim() === Aanswer) {
+        addedButtons.forEach(button => {
+          button.disabled = true;
+        })
+        points += 10;
+        correct += 1;
+        localStorage.setItem("correctSoFar", correct);
+        feedback.style.color = "green";
+        feedback.textContent = "Correct!";
+        button.classList.add("correct");
+        feedback.style.display = "block";
+        pointsUpdate();
+        correctAnswer();
+        continueB.style.display = "block";
+      } else {
         button.disabled = true;
-      })
-      points += 10;
-      correct += 1;
-      localStorage.setItem("correctSoFar", correct);
-      feedback.style.color = "green";
-      feedback.textContent = "Correct!";
-      button.classList.add("correct");
-      feedback.style.display = "block";
-      pointsUpdate();
-      correctAnswer();
-      continueB.style.display = "block";
-    } else {
-      button.disabled = true;
-      points -= 5;
-      incorrect += 1;
-      localStorage.setItem("incorrectSoFar", incorrect);
-      feedback.style.color = "red";
-      feedback.textContent = "Incorrect! Try again!";
-      button.classList.add("incorrect");
-      feedback.style.display = "block";
-      pointsUpdate();
-      incorrectAnswer();
-    }
+        points -= 5;
+        incorrect += 1;
+        localStorage.setItem("incorrectSoFar", incorrect);
+        feedback.style.color = "red";
+        feedback.textContent = "Incorrect! Try again!";
+        button.classList.add("incorrect");
+        feedback.style.display = "block";
+        pointsUpdate();
+        incorrectAnswer();
+      }
+    });
   });
-});
+};
+
+function buttonsTwoUpdate() {
+  let flaglenght = getRandomPair(clength);
+  flag.src = `https://flagcdn.com/w80/${countries[flaglenght].code}.png`;
+  flagsAnswer = countries[flaglenght].name;
+  buttonsTwo[getRandomPair(blength)].textContent = (countries[flaglenght].name);
+  returnedCountries = filter(countries, countries[flaglenght]);
+  buttonsTwo.forEach(button => { writingCapitals(button) });
+  if (!flagListenersAdded) {
+    buttonsCorrchecker(buttonsTwo);
+    flagListenersAdded = true;
+  }
+};
 
 function pointsUpdate() {
   localStorage.setItem("YourScore", points);

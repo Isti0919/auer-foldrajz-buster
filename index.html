@@ -40,21 +40,35 @@
             <div id="contain" class="agame">
                 <div class="wrapper">
                     <p id="question"></p>
-                    <div class="mini-wrapper">
+                    <div id="mini-wrapper" class="mini-wrap">
                         <button id="answer1"></button>
                         <button id="answer2"></button>
                         <button id="answer3"></button>
                         <button id="answer4"></button>
                     </div>
                 </div>
-                <div>
-                    <button id="next">Next</button>
-                </div>
             </div>
             <div id="secondgame" class="agame">
+                <div class="wrapper">
+                    <p>Which country's flag is this?</p>
+                    <img id="flag" alt="country-flag">
+                    <div id="country-wrapper" class="mini-wrap">
+                        <button class="answer"></button>
+                        <button class="answer"></button>
+                        <button class="answer"></button>
+                        <button class="answer"></button>
+                    </div>
+                </div>
             </div>
+<!--            <div id="game-opener">
+                <button>Open Game 1</button>
+                <button>Open Game 2</button>
+                </div> -->
         </main>
-        <footer>Isti0919, 2026</footer>
+        <footer>
+            <p>Isti0919, 2026</p>
+            <button id="next">Next</button>
+        </footer>
         <script src="app.js">
         </script>
     </body>
