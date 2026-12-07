@@ -2,6 +2,7 @@
 2. Randomize them. ✓
 3. Next button. ✓
 4. Xp. ✓
-5. Achievements, levels, etc.
-6. Styling.
-7. Implement more quiz modes and exercizes.
+5. Independent game progression.
+6. Achievements, levels, etc. (Improved)
+7. Styling. (Extenable)
+8. Implement more quiz modes and exercizes.
