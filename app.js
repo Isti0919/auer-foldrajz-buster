@@ -1,3 +1,7 @@
+const main = document.querySelector("main");
+const openerContainer = document.querySelector("#game-opener");
+const games = main.querySelectorAll(".agame");
+const openers = openerContainer.querySelectorAll("button")
 const question = document.getElementById("question");
 const miniwrapper = document.querySelector("#mini-wrapper");
 const buttons = miniwrapper.querySelectorAll("button");
@@ -97,7 +101,7 @@ function start() {
   achievementies.forEach((field, index) => {
     field.textContent = achievements[index].name;
   });
-  continueB.style.display = "none";
+  continueB.style.visibility = "hidden";
   feedback.style.display = "none";
   clength = countries.length;
   operation = getRandomPair(clength);
@@ -156,7 +160,7 @@ function buttonsCorrchecker(addedButtons) {
         feedback.style.display = "block";
         pointsUpdate();
         correctAnswer();
-        continueB.style.display = "block";
+        continueB.style.visibility = "visible";
       } else {
         button.disabled = true;
         points -= 5;
@@ -233,6 +237,16 @@ function incorrectAnswer() {
 
 nickchange.addEventListener("click", () => {
   coverBG.style.display = "flex";
+});
+
+openers.forEach((opener, index) => {
+  opener.addEventListener("click", () => {
+    if (getComputedStyle(games[index]).display === "none") {
+      games[index].style.display = "block";
+    } else {
+      games[index].style.display = "none";
+    }
+  });
 });
 
 check();
