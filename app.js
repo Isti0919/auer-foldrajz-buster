@@ -32,9 +32,11 @@ let points = Number(localStorage.getItem("YourScore") || 0);
 let correct = Number(localStorage.getItem("correctSoFar")) || 0;
 let incorrect = Number(localStorage.getItem("incorrectSoFar")) || 0;
 let countries = [];
+let returnedCountries = [];
 let achievements = [];
 let capitalListenersAdded = false;
 let flagListenersAdded = false;
+let startPhase = "default";
 
 function check() {
   fetch("countries.json")
@@ -88,22 +90,30 @@ function start() {
   if (localStorage.getItem("nickname") !== null) {
     coverBG.style.display = "none";
   }else{};
-  buttons.forEach(button => {
-    button.textContent = "";
-    button.disabled = false;
-    button.classList.remove("correct", "incorrect");
-  })
-  buttonsTwo.forEach(button => {
-    button.textContent = "";
-    button.disabled = false;
-    button.classList.remove("correct", "incorrect");
-  })
   achievementies.forEach((field, index) => {
     field.textContent = achievements[index].name;
   });
   continueB.style.visibility = "hidden";
   feedback.style.display = "none";
   clength = countries.length;
+  if (startPhase == "default") {
+    buttonsTwoUpdate();
+    buttonsOneUpdate();
+  } else if (startPhase == "GAMEONE") {
+    buttonsOneUpdate();
+  } else {
+    buttonsTwoUpdate();
+  }
+
+  greetUpdate()
+}
+
+function buttonsOneUpdate(){
+  buttons.forEach(button => {
+    button.textContent = "";
+    button.disabled = false;
+    button.classList.remove("correct", "incorrect");
+  })
   operation = getRandomPair(clength);
   question.textContent = "Minek a fővárosa " + countries[operation].capital + "?";
   corrAnswer = countries[operation].name;
@@ -114,9 +124,6 @@ function start() {
     buttonsCorrchecker(buttons);
     capitalListenersAdded = true;
   }
-  buttonsTwoUpdate()
-  achievementCheck()
-  greetUpdate()
 };
 
 function writingCapitals(button) {
@@ -144,8 +151,18 @@ function buttonsCorrchecker(addedButtons) {
       let Aanswer;
       if (addedButtons === buttons) {
         Aanswer = corrAnswer;
+        if (startPhase == "GAMETWO") {
+          startPhase = "default";
+        } else {
+          startPhase = "GAMEONE"
+        }
       } else {
         Aanswer = flagsAnswer;
+        if (startPhase == "GAMEONE") {
+          startPhase = "default";
+        } else {
+          startPhase = "GAMETWO"
+        }
       };
       if (button.textContent.trim() === Aanswer) {
         addedButtons.forEach(button => {
@@ -173,11 +190,17 @@ function buttonsCorrchecker(addedButtons) {
         pointsUpdate();
         incorrectAnswer();
       }
+      achievementCheck()
     });
   });
 };
 
 function buttonsTwoUpdate() {
+  buttonsTwo.forEach(button => {
+    button.textContent = "";
+    button.disabled = false;
+    button.classList.remove("correct", "incorrect");
+  })
   let flaglenght = getRandomPair(clength);
   flag.src = `https://flagcdn.com/w80/${countries[flaglenght].code}.png`;
   flagsAnswer = countries[flaglenght].name;

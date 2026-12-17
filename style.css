@@ -73,6 +73,7 @@ header{
     align-items: center;
     width: 100%;
     height: 10vh;
+    margin-bottom: 10px;
 }
 .mini-wrap{
     display: grid;
@@ -146,6 +147,7 @@ button:disabled{
     top: 0;
 
     @media (max-width:640px) {
+        top: 10px;
         display: flex;
         flex-direction: column;
         max-width: 120px;
@@ -214,6 +216,16 @@ footer, footer > p{
 
     animation: none;
     animation-play-state: running;
+}
+a{
+    color: darkblue;
+    font-weight: bold;
+}
+a:visited{
+    color: rebeccapurple;
+}
+a:active{
+    color: white;
 }
 
 @keyframes effect {
