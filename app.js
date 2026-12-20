@@ -22,6 +22,7 @@ const achievementies = Array.from(invidAchievements);
 const plusanione = document.getElementById("plusone");
 const nickchange = document.getElementById("nickchange");
 const flag = document.querySelector("#flag");
+const closeForm = document.getElementById("#closeForm")
 let flagsAnswer = undefined;
 let clength = 0;
 let blength = buttons.length;
@@ -49,6 +50,7 @@ function check() {
     console.log(loadedCountries);
     console.log(clength);
     loadAchievements();
+    closeForm.style.display = "none";
   })
 };
 
@@ -261,6 +263,7 @@ function incorrectAnswer() {
 
 nickchange.addEventListener("click", () => {
   coverBG.style.display = "flex";
+  closeForm.style.display = "inline"
 });
 
 openers.forEach((opener, index) => {
@@ -271,7 +274,11 @@ openers.forEach((opener, index) => {
       games[index].style.display = "none";
     }
   });
-});
+})
+
+closeForm.addEventListener("click", () => {
+  coverBG.style.display = "none";
+})
 
 check();
 pointsUpdate();
