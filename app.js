@@ -59,8 +59,6 @@ function loadAchievements() {
     .then((data) => { start() })
 };
 
-
-
 logInForm.addEventListener("submit", (event) => {
   event.preventDefault();
   let username = document.querySelector("#nameInput").value;
@@ -151,23 +149,26 @@ function buttonsCorrchecker(addedButtons) {
       let Aanswer;
       if (addedButtons === buttons) {
         Aanswer = corrAnswer;
-        if (startPhase == "GAMETWO") {
-          startPhase = "default";
-        } else {
-          startPhase = "GAMEONE"
-        }
       } else {
         Aanswer = flagsAnswer;
-        if (startPhase == "GAMEONE") {
-          startPhase = "default";
-        } else {
-          startPhase = "GAMETWO"
-        }
       };
       if (button.textContent.trim() === Aanswer) {
         addedButtons.forEach(button => {
           button.disabled = true;
         })
+        if (addedButtons === buttons) {
+          if (startPhase == "GAMETWO") {
+            startPhase = "default";
+          } else {
+            startPhase = "GAMEONE"
+          }
+        } else {
+          if (startPhase == "GAMEONE") {
+            startPhase = "default";
+          } else {
+            startPhase = "GAMETWO"
+          }
+        };
         points += 10;
         correct += 1;
         localStorage.setItem("correctSoFar", correct);
