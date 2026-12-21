@@ -23,6 +23,7 @@ const plusanione = document.getElementById("plusone");
 const nickchange = document.getElementById("nickchange");
 const flag = document.querySelector("#flag");
 const closeForm = document.getElementById("closeForm")
+let snowIsFalling = true;
 let flagsAnswer = undefined;
 let clength = 0;
 let blength = buttons.length;
@@ -280,5 +281,24 @@ closeForm.addEventListener("click", () => {
   coverBG.style.display = "none";
 })
 
+function snowfall() {
+  const snowflakeContainer = document.querySelector(".snowflake-container");
+  let snowflake = document.createElement("div");
+  snowflake.classList.add("snowflakes");
+  let size = Math.floor((Math.random() * 5) + 5);
+  snowflake.style.width = size + "px";
+  snowflake.style.height = size + "px";
+  let width = window.innerWidth;
+  snowflake.style.top = "0";
+  snowflake.style.left = Math.floor(Math.random() * width) + "px";
+  snowflakeContainer.appendChild(snowflake);
+  setTimeout(() => {
+    snowfall();
+  }, 100000 / width);
+  setTimeout(() => {
+    snowflake.remove();
+  }, 10000);
+};
 check();
 pointsUpdate();
+snowfall();
