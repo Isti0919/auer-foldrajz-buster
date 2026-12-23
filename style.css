@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Boldonse&family=Fuzzy+Bubbles:wght@400;700&display=swap');
 * {
     box-sizing: border-box;
 }
@@ -38,7 +39,7 @@
 #log-in{
     position: fixed;
     inset: 0;
-    display: flex;
+    display: none;
     z-index: 3;
     background-color: rgba(160, 160, 160, 0.95);
 }
@@ -251,6 +252,37 @@ a:visited{
 }
 a:active{
     color: white;
+}
+
+#message-container{
+    position: absolute;
+    inset: 0;
+    display: none;
+    justify-content: center;
+    align-items: flex-start;
+}
+#the-message{
+    margin: 10px;
+    max-width: 500px;
+    position: relative;
+    font-size: 1.2rem;
+    font-family: 'Fuzzy Bubbles';
+    font-weight: bold;
+    border: 3px solid black;
+    z-index: 99;
+    padding: 3px;
+    border-radius: 15px;
+    background-color: rgba(0, 100, 0, 0.6);
+    text-align: center;
+}
+#the-message > p{
+    text-wrap: balance;
+    margin: 5px;
+}
+#close-message{
+    position: absolute;
+    top: 2px;
+    right: 2px;
 }
 
 @keyframes effect {

@@ -24,6 +24,9 @@ const nickchange = document.getElementById("nickchange");
 const flag = document.querySelector("#flag");
 const closeForm = document.getElementById("closeForm")
 const snowfallToggle = document.getElementById("snowfall-toggle")
+const messageContainer = document.getElementById("message-container")
+const closeMessage = document.getElementById("close-message")
+let date = Temporal.Now.plainDateISO();
 let snowIsFalling = true;
 let flagsAnswer = undefined;
 let clength = 0;
@@ -89,8 +92,8 @@ function getRandomPair(length) {
 };
 
 function start() {
-  if (localStorage.getItem("nickname") !== null) {
-    coverBG.style.display = "none";
+  if (localStorage.getItem("nickname") === null) {
+    coverBG.style.display = "flex";
   }else{};
   achievementies.forEach((field, index) => {
     field.textContent = achievements[index].name;
@@ -281,6 +284,9 @@ openers.forEach((opener, index) => {
 closeForm.addEventListener("click", () => {
   coverBG.style.display = "none";
 })
+closeMessage.addEventListener("click", () => {
+  messageContainer.style.display = "none";
+})
 
 function snowfall() {
   if (snowIsFalling) {
@@ -317,6 +323,14 @@ snowfallToggle.addEventListener("click", () => {
   }
 })
 
+function dateCheck() {
+  if (date.month === 12 && 24 <= date.day && date.day <= 26) {
+    messageContainer.style.display = "flex";
+  }
+};
+
 check();
 pointsUpdate();
 snowfall();
+console.log(date);
+dateCheck();
