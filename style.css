@@ -101,6 +101,9 @@ header{
     width: 100%;
     height: 10vh;
 }
+header > *{
+    margin-inline: 5px;
+}
 .mini-wrap{
     display: grid;
     margin: auto;
@@ -179,7 +182,7 @@ button:disabled{
         max-width: 120px;
     }
 }
-footer, footer > p{
+#credits > p{
     bottom: 0;
     margin: 0;
     padding: 0;
@@ -272,7 +275,7 @@ a:active{
     z-index: 99;
     padding: 3px;
     border-radius: 15px;
-    background-color: rgba(0, 100, 0, 0.6);
+    background-color: rgba(0, 100, 0, 0.8);
     text-align: center;
 }
 #the-message > p{
@@ -283,6 +286,28 @@ a:active{
     position: absolute;
     top: 2px;
     right: 2px;
+}
+
+footer{
+    display: flex;
+    justify-content: space-between;
+}
+footer > *{
+    margin-inline: 20px;
+}
+
+#yearly-wrapped{
+    position: absolute;
+    right: 10px;
+    bottom: 0;
+    padding: 15px;
+    border-radius: 20px;
+    background-color: hsl(270, 50%, 60%);
+    transition: corner-shape 500ms, background-color 1s;
+}
+#yearly-wrapped:hover{
+    corner-shape: squircle;
+    background-color: hsl(270, 70%, 60%);
 }
 
 @keyframes effect {

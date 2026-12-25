@@ -57,13 +57,21 @@ function check() {
     loadAchievements();
     closeForm.style.display = "none";
   })
+  .catch((error) => {
+    console.log("Error: " + error)
+  })
 };
 
 function loadAchievements() {
   fetch("achievements.json")
     .then((response) => { return response.json() })
-    .then((returned) => { achievements = returned })
-    .then((data) => { start() })
+    .then((returned) => {
+    achievements = returned
+    achievementCheck()
+    start() })
+    .catch((error) => {
+      console.log("Error: " + error)
+    })
 };
 
 logInForm.addEventListener("submit", (event) => {
@@ -296,7 +304,6 @@ function snowfall() {
     let size = Math.floor((Math.random() * 5) + 5);
     snowflake.style.width = size + "px";
     snowflake.style.height = size + "px";
-    snowflake.style.opacity = (size / 10) + 0.2 + "px"
     snowflake.style.animationDuration = (1 / size) * 200 + "s";
     snowflake.style.filter = "blur(" + (10 / size) + "px)"
     let width = window.innerWidth;
@@ -332,5 +339,4 @@ function dateCheck() {
 check();
 pointsUpdate();
 snowfall();
-console.log(date);
 dateCheck();
