@@ -1,0 +1,36 @@
+#wrapped-main{
+    height: 90vh;
+    margin: 0;
+}
+#wrapped-main > .agame{
+    height: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    justify-items: center;
+    align-items: center;
+    display: none;
+}
+#wrapped-main > .agame::before{
+    background-image: none;
+    background-color: lightpink;
+    filter: none;
+}
+.card{
+    background-color: #5B4BB7;
+    padding: 10px;
+    border-radius: 30px;
+    corner-shape: squircle;
+    width: 75%;
+    min-height: 70%;
+    text-align: center;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+#controller{
+    position: fixed;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 30px;
+}

@@ -26,7 +26,9 @@ const closeForm = document.getElementById("closeForm")
 const snowfallToggle = document.getElementById("snowfall-toggle")
 const messageContainer = document.getElementById("message-container")
 const closeMessage = document.getElementById("close-message")
+const wrappedOpener = document.getElementById("yearly-wrapped")
 let date = Temporal.Now.plainDateISO();
+let messageIsActive = sessionStorage.getItem("MessageActive") || true;
 let snowIsFalling = true;
 let flagsAnswer = undefined;
 let clength = 0;
@@ -239,7 +241,7 @@ function pointsUpdate() {
 };
 
 function greetUpdate() {
-  greeting.textContent = "Helló, " + localStorage.getItem("nickname");
+  greeting.textContent = "Hello, " + localStorage.getItem("nickname");
 };
 
 function achievementCheck() {
@@ -331,10 +333,14 @@ snowfallToggle.addEventListener("click", () => {
 })
 
 function dateCheck() {
-  if (date.month === 12 && 24 <= date.day && date.day <= 26) {
+  if (date.month === 12 && 24 <= date.day && date.day <= 26 && messageIsActive) {
     messageContainer.style.display = "flex";
   }
 };
+
+wrappedOpener.addEventListener("click", () => {
+  window.location.href = "wrapped/index.html";
+})
 
 check();
 pointsUpdate();

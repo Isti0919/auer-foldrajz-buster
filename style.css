@@ -298,15 +298,21 @@ footer > *{
 
 #yearly-wrapped{
     position: absolute;
-    right: 10px;
-    bottom: 0;
+    left: 50%;
+    transform: translateX(-60%) translateY(-50%);
     padding: 15px;
     border-radius: 20px;
     background-color: hsl(270, 50%, 60%);
     transition: corner-shape 500ms, background-color 1s;
+
+    @media (width < 800px) {
+        left: auto;
+        right: 0;
+        transform: translateY(-50%);
+    }
 }
 #yearly-wrapped:hover{
-    corner-shape: squircle;
+    corner-shape: scoop;
     background-color: hsl(270, 70%, 60%);
 }
 
