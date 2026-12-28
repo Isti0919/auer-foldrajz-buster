@@ -4,6 +4,7 @@
 }
 #wrapped-main > .agame{
     height: 100%;
+    overflow: clip;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: repeat(2, minmax(0, 1fr));
     justify-items: center;
@@ -23,6 +24,7 @@
     width: 75%;
     min-height: 70%;
     text-align: center;
+    white-space: pre-line;
 
     display: flex;
     justify-content: center;
@@ -33,4 +35,9 @@
     left: 50%;
     transform: translateX(-50%);
     bottom: 30px;
+    background: hsl(320 60% 40% / 90%);
+    padding: 20px;
+    border: none;
+    border-radius: 15px 10px 10px 8px;
+    corner-shape: squircle round round scoop;
 }

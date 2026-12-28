@@ -21,6 +21,26 @@ controller.addEventListener("click", () => {
     cards[1].textContent = `Incorrect: ${incorrect}`;
     cards[2].textContent = `Correct ones: ${percentage.toFixed()}%`;
     cards[3].textContent = `Achievements Unlocked: ${achievementsUnlocked}`
+  } else if (clickCounter === 1) {
+    cards.forEach((card) => {
+      card.classList.remove("flip-in-hor-bottom")
+      card.classList.add("shake-horizontal")
+    })
+    setTimeout(() => {
+      cards.forEach((card) => {
+        card.style.display = "none";
+        card.classList.remove("shake-horizontal")
+      })
+      cards[0].style.display = "flex";
+      cards[0].classList.add("slide-in-elliptic-bottom-fwd")
+      wrappedContainer.style.gridTemplateColumns = "1fr";
+      wrappedContainer.style.gridTemplateRows = "1fr";
+      cards[0].textContent = `Thank you for using auer-foldrajz-buster in 2026! \n Much love from the dev \u{1f499}`
+    }, 1000)
+    clickCounter = 2;
+    controller.textContent = "EXIT"
+  } else if (clickCounter === 2) {
+    window.location.href = "../index.html";
   }
 });
 
@@ -34,4 +54,4 @@ function countAchievements() {
   return Unlocked;
 }
 
-sessionStorage.setItem("MessageActive", false);
+sessionStorage.setItem("MessageActive", "false");
