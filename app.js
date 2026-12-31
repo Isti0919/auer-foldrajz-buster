@@ -23,13 +23,11 @@ const plusanione = document.getElementById("plusone");
 const nickchange = document.getElementById("nickchange");
 const flag = document.querySelector("#flag");
 const closeForm = document.getElementById("closeForm")
-const snowfallToggle = document.getElementById("snowfall-toggle")
 const messageContainer = document.getElementById("message-container")
 const closeMessage = document.getElementById("close-message")
 const wrappedOpener = document.getElementById("yearly-wrapped")
 let date = Temporal.Now.plainDateISO();
 let messageIsActive = sessionStorage.getItem("MessageActive") || "true";
-let snowIsFalling = true;
 let flagsAnswer = undefined;
 let clength = 0;
 let blength = buttons.length;
@@ -45,6 +43,18 @@ let achievements = [];
 let capitalListenersAdded = false;
 let flagListenersAdded = false;
 let startPhase = "default";
+let currentYearStats = JSON.parse(localStorage.getItem("currentstats"));
+
+if (currentYearStats === null ||currentYearStats.year !== Temporal.Now.plainDateISO().year) {
+  console.log(Temporal.Now.plainDateISO().year);
+  currentYearStats = {
+    year: Temporal.Now.plainDateISO().year,
+    correctAnswersThisYear: 0,
+    incorrectAnswersThisYear: 0,
+    achievementsThisYear: 0
+  }
+  localStorage.setItem("currentstats", JSON.stringify(currentYearStats))
+}
 
 function check() {
   fetch("countries.json")
@@ -130,7 +140,7 @@ function buttonsOneUpdate(){
     button.classList.remove("correct", "incorrect");
   })
   operation = getRandomPair(clength);
-  question.textContent = "Minek a fővárosa " + countries[operation].capital + "?";
+  question.textContent = "Which country has " + countries[operation].capital + " as its capital?";
   corrAnswer = countries[operation].name;
   buttons[getRandomPair(blength)].textContent = (countries[operation].name);
   returnedCountries = filter(countries, countries[operation]);
@@ -189,6 +199,8 @@ function buttonsCorrchecker(addedButtons) {
         points += 10;
         correct += 1;
         localStorage.setItem("correctSoFar", correct);
+        currentYearStats.correctAnswersThisYear += 1;
+        localStorage.setItem("currentstats", JSON.stringify(currentYearStats))
         feedback.style.color = "green";
         feedback.textContent = "Correct!";
         button.classList.add("correct");
@@ -201,6 +213,8 @@ function buttonsCorrchecker(addedButtons) {
         points -= 5;
         incorrect += 1;
         localStorage.setItem("incorrectSoFar", incorrect);
+        currentYearStats.incorrectAnswersThisYear += 1;
+        localStorage.setItem("currentstats", JSON.stringify(currentYearStats))
         feedback.style.color = "red";
         feedback.textContent = "Incorrect! Try again!";
         button.classList.add("incorrect");
@@ -252,6 +266,8 @@ function achievementCheck() {
       alert("Achievement unlocked: " + achi.name);
       achievementies[index].style.color = "green";
       localStorage.setItem("achievement" + index, "unlocked")
+      currentYearStats.achievementsThisYear += 1;
+      localStorage.setItem("currentstats", JSON.stringify(currentYearStats))
     }
   });
 };
@@ -298,39 +314,6 @@ closeMessage.addEventListener("click", () => {
   messageContainer.style.display = "none";
 })
 
-function snowfall() {
-  if (snowIsFalling) {
-    const snowflakeContainer = document.querySelector(".snowflake-container");
-    let snowflake = document.createElement("div");
-    snowflake.classList.add("snowflakes");
-    let size = Math.floor((Math.random() * 5) + 5);
-    snowflake.style.width = size + "px";
-    snowflake.style.height = size + "px";
-    snowflake.style.animationDuration = (1 / size) * 200 + "s";
-    snowflake.style.filter = "blur(" + (10 / size) + "px)"
-    let width = window.innerWidth;
-    snowflake.style.top = "0";
-    snowflake.style.left = Math.floor(Math.random() * width) + "px";
-    snowflakeContainer.appendChild(snowflake);
-    setTimeout(() => {
-      snowfall();
-    }, 100000 / width);
-    setTimeout(() => {
-      snowflake.remove();
-    }, 10000);
-  } else{ };
-};
-
-snowfallToggle.addEventListener("click", () => {
-  if (snowIsFalling) {
-    snowIsFalling = false;
-    snowfallToggle.innerHTML = "Revive Christmas"
-  } else {
-    snowIsFalling = true;
-    snowfallToggle.innerHTML = "Kill Christmas"
-    snowfall();
-  }
-})
 
 function dateCheck() {
   if (date.month === 12 && 24 <= date.day && date.day <= 26 && messageIsActive === "true") {
@@ -342,7 +325,7 @@ wrappedOpener.addEventListener("click", () => {
   window.location.href = "wrapped/index.html";
 })
 
+
 check();
 pointsUpdate();
-snowfall();
 dateCheck();

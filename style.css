@@ -298,8 +298,8 @@ footer > *{
 
 #yearly-wrapped{
     position: absolute;
-    left: 80%;
-    transform: translateX(-60%) translateY(-50%);
+    right: 0;
+    transform: translateY(-50%);
     padding: 15px;
     border-radius: 20px;
     background-color: hsl(270, 50%, 60%);
