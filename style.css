@@ -366,6 +366,9 @@ footer > *{
     main > *{
         width: 100%;
     }
+    aside{
+        margin-bottom: 50px;
+    }
     header{
         margin: 0 0 10px 0;
     }
