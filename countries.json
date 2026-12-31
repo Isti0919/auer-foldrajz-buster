@@ -1,127 +1,63 @@
 [
-    {
-        "name": "Albania",
-        "capital": "Tirana",
-        "code": "al"
-    },
-    {
-        "name": "Austria",
-        "capital": "Vienna",
-        "code": "at"
-    },
-    {
-        "name": "Belgium",
-        "capital": "Brussels",
-        "code": "be"
-    },
-    {
-        "name": "Croatia",
-        "capital": "Zagreb",
-        "code": "hr"
-    },
-    {
-        "name": "Czechia",
-        "capital": "Prague",
-        "code": "cz"
-    },
-    {
-        "name": "Denmark",
-        "capital": "Copenhagen",
-        "code": "dk"
-    },
-    {
-        "name": "Finland",
-        "capital": "Helsinki",
-        "code": "fi"
-    },
-    {
-        "name": "France",
-        "capital": "Paris",
-        "code": "fr"
-    },
-    {
-        "name": "Germany",
-        "capital": "Berlin",
-        "code": "de"
-    },
-    {
-        "name": "Greece",
-        "capital": "Athens",
-        "code": "gr"
-    },
-    {
-        "name": "Hungary",
-        "capital": "Budapest",
-        "code": "hu"
-    },
-    {
-        "name": "Iceland",
-        "capital": "Reykjavík",
-        "code": "is"
-    },
-    {
-        "name": "Ireland",
-        "capital": "Dublin",
-        "code": "ie"
-    },
-    {
-        "name": "Italy",
-        "capital": "Rome",
-        "code": "it"
-    },
-    {
-        "name": "Netherlands",
-        "capital": "Amsterdam",
-        "code": "nl"
-    },
-    {
-        "name": "Norway",
-        "capital": "Oslo",
-        "code": "no"
-    },
-    {
-        "name": "Poland",
-        "capital": "Warsaw",
-        "code": "pl"
-    },
-    {
-        "name": "Portugal",
-        "capital": "Lisbon",
-        "code": "pt"
-    },
-    {
-        "name": "Romania",
-        "capital": "Bucharest",
-        "code": "ro"
-    },
-    {
-        "name": "Slovakia",
-        "capital": "Bratislava",
-        "code": "sk"
-    },
-    {
-        "name": "Spain",
-        "capital": "Madrid",
-        "code": "es"
-    },
-    {
-        "name": "Sweden",
-        "capital": "Stockholm",
-        "code": "se"
-    },
-    {
-        "name": "Switzerland",
-        "capital": "Bern",
-        "code": "ch"
-    },
-    {
-        "name": "Ukraine",
-        "capital": "Kyiv",
-        "code": "ua"
-    },
-    {
-        "name": "United Kingdom",
-        "capital": "London",
-        "code": "gb"
-    }
+    {"name": "Belgium", "capital": "Brussels", "code": "be"},
+    {"name": "Luxembourg", "capital": "Luxembourg", "code": "lu"},
+    {"name": "Netherlands", "capital": "Amsterdam", "code": "nl"},
+    {"name": "Germany", "capital": "Berlin", "code": "de"},
+    {"name": "Italy", "capital": "Rome", "code": "it"},
+    {"name": "France", "capital": "Paris", "code": "fr"},
+    {"name": "Denmark", "capital": "Copenhagen", "code": "dk"},
+    {"name": "United Kingdom", "capital": "London", "code": "gb"},
+    {"name": "Ireland", "capital": "Dublin", "code": "ie"},
+    {"name": "Greece", "capital": "Athens", "code": "gr"},
+    {"name": "Spain", "capital": "Madrid", "code": "es"},
+    {"name": "Portugal", "capital": "Lisbon", "code": "pt"},
+    {"name": "Austria", "capital": "Vienna", "code": "at"},
+    {"name": "Sweden", "capital": "Stockholm", "code": "se"},
+    {"name": "Finland", "capital": "Helsinki", "code": "fi"},
+    {"name": "Estonia", "capital": "Tallinn", "code": "ee"},
+    {"name": "Lithuania", "capital": "Vilnius", "code": "lt"},
+    {"name": "Latvia", "capital": "Riga", "code": "lv"},
+    {"name": "Poland", "capital": "Warsaw", "code": "pl"},
+    {"name": "Czechia", "capital": "Prague", "code": "cz"},
+    {"name": "Slovakia", "capital": "Bratislava", "code": "sk"},
+    {"name": "Hungary", "capital": "Budapest", "code": "hu"},
+    {"name": "Slovenia", "capital": "Ljubljana", "code": "si"},
+    {"name": "Malta", "capital": "Valletta", "code": "mt"},
+    {"name": "Cyprus", "capital": "Nicosia", "code": "cy"},
+    {"name": "Bulgaria", "capital": "Sofia", "code": "bg"},
+    {"name": "Romania", "capital": "Bucharest", "code": "ro"},
+    {"name": "Croatia", "capital": "Zagreb", "code": "hr"},
+    {"name": "Norway", "capital": "Oslo", "code": "no"},
+    {"name": "Switzerland", "capital": "Bern", "code": "ch"},
+    {"name": "Iceland", "capital": "Reykjavík", "code": "is"},
+    {"name": "Liechtenstein", "capital": "Vaduz", "code": "li"},
+    {"name": "Bosnia and Herzegovina", "capital": "Sarajevo", "code": "ba"},
+    {"name": "Serbia", "capital": "Belgrade", "code": "rs"},
+    {"name": "Moldova", "capital": "Chișinău", "code": "md"},
+    {"name": "North Macedonia", "capital": "Skopje", "code": "mk"},
+    {"name": "Montenegro", "capital": "Podgorica", "code": "me"},
+    {"name": "Albania", "capital": "Tirana", "code": "al"},
+    {"name": "United States", "capital": "Washington, D.C.", "code": "us"},
+    {"name": "Canada", "capital": "Ottawa", "code": "ca"},
+    {"name": "Mexico", "capital": "Mexico City", "code": "mx"},
+    {"name": "Brazil", "capital": "Brasília", "code": "br"},
+    {"name": "Argentina", "capital": "Buenos Aires", "code": "ar"},
+    {"name": "Paraguay", "capital": "Asunción", "code": "py"},
+    {"name": "Uruguay", "capital": "Montevideo", "code": "uy"},
+    {"name": "Kuwait", "capital": "Kuwait City", "code": "kw"},
+    {"name": "Qatar", "capital": "Doha", "code": "qa"},
+    {"name": "Bahrain", "capital": "Manama", "code": "bh"},
+    {"name": "United Arab Emirates", "capital": "Abu Dhabi", "code": "ae"},
+    {"name": "Saudi Arabia", "capital": "Riyadh", "code": "sa"},
+    {"name": "Oman", "capital": "Muscat", "code": "om"},
+    {"name": "Singapore", "capital": "Singapore", "code": "sg"},
+    {"name": "Russia", "capital": "Moscow", "code": "ru"},
+    {"name": "China", "capital": "Beijing", "code": "cn"},
+    {"name": "Australia", "capital": "Canberra", "code": "au"},
+    {"name": "Iraq", "capital": "Baghdad", "code": "iq"},
+    {"name": "Iran", "capital": "Tehran", "code": "ir"},
+    {"name": "Libya", "capital": "Tripoli", "code": "ly"},
+    {"name": "Algeria", "capital": "Algiers", "code": "dz"},
+    {"name": "Nigeria", "capital": "Abuja", "code": "ng"},
+    {"name": "Venezuela", "capital": "Caracas", "code": "ve"}
 ]
